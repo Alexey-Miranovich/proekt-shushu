@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мягкие звуки</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;text-align:center;padding:30px;background:linear-gradient(to bottom,#ffe9e3 0%,#fff7e6 100%);color:#2b3a3f}
+.logo{margin:24px auto 8px;width:120px;height:120px;border-radius:50%;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.1)}
+.logo img{width:100%;height:100%;object-fit:cover}
+h1{font-size:28px;margin-top:12px}
+p.sub{opacity:.9;font-size:16px}
+button{margin:8px;padding:10px 16px;border:none;border-radius:10px;background:#ffe781;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+button:hover{background:#ffdf91}
+.back{position:fixed;top:12px;left:12px;background:#ffffffcc;border:1px solid #ddd;border-radius:10px;padding:8px 14px;font-size:15px;cursor:pointer}
+.hidden{display:none}
+.btn-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+/* popup — по умолчанию полностью выключен, не ловит клики */
+.popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border:2px solid #a2e19c;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.15);padding:24px 28px;font-size:18px;color:#2b3a3f;opacity:0;z-index:1000;display:none;pointer-events:none;transition:opacity .2s ease}
+.popup.show{display:block;opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<button class="back" onclick="history.back()">← Назад</button>
+<div class="logo"><img src="logo.png" alt="Шу-Шу"></div>
+<h1>Мягкие звуки</h1>
+
+<p id="step1-title" class="sub">Выберите букву:</p>
+<div id="letters" class="btn-row">
+  <button data-letter="Ж">Ж</button>
+  <button data-letter="Ш">Ш</button>
+</div>
+
+<div id="step2" class="hidden" style="display:none">
+  <h2 style="margin-top:16px;font-size:24px;">Автоматизация звуков слова</h2>
+  <p class="sub">Сделайте выбор</p>
+  <div id="position-buttons" class="btn-row">
+    <button data-pos="В начале">В начале</button>
+    <button data-pos="В середине">В середине</button>
+    <button data-pos="В конце">В конце</button>
+  </div>
+</div>
+
+<div id="popup" class="popup">Спасибо, ваши ответы отправлены.<br>В течение минуты вы получите результат.</div>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  const WEBHOOK_URL='https://n8n.romanovip.space/webhook/52ee372b-6db3-42b6-b5fa-f99f90a459b3';
+  const step1Title=document.getElementById('step1-title');
+  const letters=document.getElementById('letters');
+  const step2=document.getElementById('step2');
+  const popup=document.getElementById('popup');
+
+  letters.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      localStorage.setItem('letter', btn.dataset.letter);
+      letters.classList.add('hidden'); letters.style.display='none';
+      step1Title.classList.add('hidden');
+      step2.classList.remove('hidden'); step2.style.display='';
+    });
+  });
+
+  document.querySelectorAll('#position-buttons button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      localStorage.setItem('vubor_4', btn.dataset.pos);
+      const data=Object.fromEntries(Object.entries(localStorage));
+      fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+        .then(()=>{popup.classList.add('show');setTimeout(()=>popup.classList.remove('show'),3000);})
+        .catch(console.error);
+    });
+  });
+});
+</script>
+</body>
+</html>

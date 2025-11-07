@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Слоги → Фразы</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;text-align:center;padding:30px;background:linear-gradient(to bottom,#eefaff 0%,#ffffff 100%);color:#2b3a3f}
+.logo{margin:24px auto 8px;width:120px;height:120px;border-radius:50%;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.1)}
+.logo img{width:100%;height:100%;object-fit:cover}
+h1{font-size:28px;margin-top:12px}
+p.sub{opacity:.9;font-size:16px}
+button{margin:8px;padding:10px 16px;border:none;border-radius:10px;background:#ffe781;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+button:hover{background:#ffdf91}
+.back{position:fixed;top:12px;left:12px;background:#ffffffcc;border:1px solid #ddd;border-radius:10px;padding:8px 14px;font-size:15px;cursor:pointer}
+.hidden{display:none}
+.grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);gap:10px 12px;justify-content:center}
+.popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border:2px solid #a2e19c;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.15);padding:24px 28px;font-size:18px;color:#2b3a3f;opacity:0;z-index:1000;display:none;pointer-events:none;transition:opacity .2s ease}
+.popup.show{display:block;opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<button class="back" onclick="history.back()">← Назад</button>
+<div class="logo"><img src="logo.png" alt="Шу-Шу"></div>
+<h1>Слоги</h1>
+
+<p id="step1-title" class="sub">Выберите тип звуков:</p>
+<div id="type-buttons">
+  <button data-type="Твёрдые">Твёрдые</button>
+  <button data-type="Мягкие">Мягкие</button>
+</div>
+
+<div id="hard" class="hidden" style="display:none">
+  <h2 style="margin-top:16px;font-size:24px;">Укажите букву из списка твердых на которую нужно сформировать задание👇</h2>
+  <div class="grid" id="hard-letters">
+    <button data-letter="Б">Б</button><button data-letter="В">В</button>
+    <button data-letter="Г">Г</button><button data-letter="Д">Д</button>
+    <button data-letter="З">З</button><button data-letter="К">К</button>
+    <button data-letter="Л">Л</button><button data-letter="М">М</button>
+    <button data-letter="Н">Н</button><button data-letter="П">П</button>
+    <button data-letter="Р">Р</button><button data-letter="С">С</button>
+    <button data-letter="Т">Т</button><button data-letter="Ф">Ф</button>
+    <button data-letter="Х">Х</button><button data-letter="Ж">Ж</button>
+    <button data-letter="Ц">Ц</button>
+  </div>
+</div>
+
+<div id="soft" class="hidden" style="display:none">
+  <h2 style="margin-top:16px;font-size:24px;">Укажите букву из списка мягких на которую нужно сформировать задание👇</h2>
+  <div class="grid" id="soft-letters">
+    <button data-letter="Б">Б</button><button data-letter="В">В</button>
+    <button data-letter="Г">Г</button><button data-letter="З">З</button>
+    <button data-letter="К">К</button><button data-letter="Л">Л</button>
+    <button data-letter="М">М</button><button data-letter="Н">Н</button>
+    <button data-letter="П">П</button><button data-letter="Ч">Ч</button>
+    <button data-letter="Щ">Щ</button><button data-letter="С">С</button>
+    <button data-letter="З">З</button><button data-letter="Р">Р</button>
+    <button data-letter="Л">Л</button>
+  </div>
+</div>
+
+<div id="popup" class="popup">Спасибо, ответ отправлен.</div>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  const WEBHOOK_URL='https://n8n.romanovip.space/webhook/25e3a66e-59f4-4853-9dfa-a4cb2282863d';
+  const step1Title=document.getElementById('step1-title');
+  const typeButtons=document.getElementById('type-buttons');
+  const hard=document.getElementById('hard');
+  const soft=document.getElementById('soft');
+  const popup=document.getElementById('popup');
+
+  typeButtons.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const t=btn.dataset.type;
+      localStorage.setItem('sound_type', t);
+      typeButtons.classList.add('hidden'); typeButtons.style.display='none';
+      step1Title.classList.add('hidden');
+      if(t==='Твёрдые'){hard.classList.remove('hidden');hard.style.display=''} else {soft.classList.remove('hidden');soft.style.display=''}
+    });
+  });
+
+  function send(letter){
+    localStorage.setItem('letter', letter);
+    const data=Object.fromEntries(Object.entries(localStorage));
+    fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+      .then(()=>{popup.classList.add('show');setTimeout(()=>popup.classList.remove('show'),2000);})
+      .catch(console.error);
+  }
+  document.querySelectorAll('#hard-letters button').forEach(b=>b.addEventListener('click',()=>send(b.dataset.letter)));
+  document.querySelectorAll('#soft-letters button').forEach(b=>b.addEventListener('click',()=>send(b.dataset.letter)));
+});
+</script>
+</body>
+</html>

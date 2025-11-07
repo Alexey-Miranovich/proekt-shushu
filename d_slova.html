@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дифференциация звуков — Слова</title>
+<style>
+body {margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;text-align:center;min-height:100vh;background:linear-gradient(to bottom,#ffe9e3 0%,#fff7e6 100%);color:#2b3a3f;}
+.logo {margin:24px auto 8px;width:120px;height:120px;border-radius:50%;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,0.1);}
+.logo img {width:100%;height:100%;object-fit:cover;}
+h1 {font-size:32px;margin:12px 0 6px;}
+p.sub {font-size:18px;opacity:.9;margin:0 auto 30px;}
+button {padding:12px 22px;font-size:17px;border:none;border-radius:12px;background:#ffe781;color:#333;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.08);transition:background .2s,transform .2s;}
+button:hover {background:#ffdf91;transform:translateY(-2px);}
+.back {position:fixed;top:12px;left:12px;background:#ffffffcc;border:1px solid #ddd;border-radius:10px;padding:8px 14px;font-size:15px;cursor:pointer;}
+.back:hover {background:#fff;}
+.grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;max-width:520px;margin:0 auto;}
+.popup {position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border:2px solid #a2e19c;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.15);padding:24px 28px;font-size:18px;color:#2b3a3f;opacity:0;transition:opacity .4s ease;z-index:1000;}
+.popup.show {opacity:1;}
+</style>
+</head>
+<body>
+<button class="back" onclick="history.back()">← Назад</button>
+<div class="logo"><img src="logo.png" alt="Шу-Шу"></div>
+
+<h1>Сделайте выбор</h1>
+<p class="sub">Выберите пару звуков:</p>
+<div id="letters" class="grid"><button data-letter='з-ж'>з-ж</button><button data-letter='з-зь'>з-зь</button><button data-letter='з-с'>з-с</button><button data-letter='л-ль'>л-ль</button><button data-letter='л-р'>л-р</button><button data-letter='р-рь'>р-рь</button><button data-letter='рь-ль'>рь-ль</button><button data-letter='с-сь'>с-сь</button><button data-letter='сь-зь'>сь-зь</button><button data-letter='ц-с'>ц-с</button><button data-letter='ц-ч'>ц-ч</button><button data-letter='ч-с'>ч-с</button><button data-letter='ч-щ'>ч-щ</button><button data-letter='ч-ш'>ч-ш</button><button data-letter='ш-ж'>ш-ж</button><button data-letter='ш-с'>ш-с</button></div>
+
+<div id="popup" class="popup">Спасибо, ваши ответы отправлены.<br>В течение минуты вы получите результат.</div>
+<script>
+function showPopup(){const p=document.getElementById('popup');p.classList.add('show');setTimeout(()=>p.classList.remove('show'),3000);}
+</script>
+<script>
+document.querySelectorAll('#letters button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    localStorage.setItem('letter',btn.dataset.letter);
+    const data=Object.fromEntries(Object.entries(localStorage));
+    fetch('https://n8n.romanovip.space/webhook/9baa5eb9-a427-437e-b7f2-5084fe63c7b2',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+    .then(r=>showPopup()).catch(console.error);
+  });
+});
+</script>
+</body></html>

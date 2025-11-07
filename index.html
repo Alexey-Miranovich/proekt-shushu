@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Шу-Шу — логопедические задания</title>
+<style>
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: #2b3a3f;
+  text-align: center;
+  min-height: 100vh;
+}
+.logo {
+  margin: 24px auto 8px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+.logo img { width: 100%; height: 100%; object-fit: cover; }
+h1 { font-size: 32px; margin: 12px 0 6px; }
+p.sub { font-size: 18px; opacity: 0.9; max-width: 600px; margin: 0 auto 30px; }
+button {
+  display: block;
+  margin: 10px auto;
+  padding: 12px 22px;
+  font-size: 17px;
+  border: none;
+  border-radius: 12px;
+  background: #ffe781;
+  color: #333;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transition: background 0.2s, transform 0.2s;
+}
+button:hover { background: #ffdf91; transform: translateY(-2px); }
+.back {
+  position: fixed;
+  top: 12px; left: 12px;
+  background: #ffffffcc;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.back:hover { background: #fff; }
+
+body{background:linear-gradient(to bottom,#cfeefd 0%, #a2e19c 100%);}
+.grid{display:grid;gap:18px;max-width:1000px;margin:0 auto;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));padding:20px;}
+.card{background:#ffe781;border-radius:16px;box-shadow:0 6px 16px rgba(0,0,0,0.08);padding:16px;cursor:pointer;transition:.2s;}
+.card:hover{transform:translateY(-3px);background:#ffdf91;}
+.emoji{font-size:32px;}
+.title{font-weight:700;margin:8px 0 4px;}
+.txt{opacity:0.85;font-size:15px;}
+.wave{position:absolute;bottom:0;width:100%;height:200px;background:radial-gradient(circle at 50% -100px,#a2e19c 60%,transparent 60%);}
+</style>
+</head>
+<body>
+<div class="logo"><img src="logo.png" alt="Шу-Шу"></div>
+<h1>Привет!</h1>
+<p class="sub">Меня зовут Шу-Шу, я помогу тебе создать логопедическое задание. Выбери направление, с которого начнём.</p>
+<section class="grid">
+  <article class="card" onclick="localStorage.clear();localStorage.setItem('vubor_0','Правильное звукопроизношение');location.href='zvuk.html'">
+    <div class="emoji">🎤</div><div class="title">Правильное звукопроизношение</div><div class="txt">Работа над произношением отдельных звуков.</div>
+  </article>
+  <article class="card"><div class="emoji">📖</div><div class="title">Связная речь</div><div class="txt">Развитие связной речи и повествование.</div></article>
+  <article class="card"><div class="emoji">👂</div><div class="title">Фонематический слух</div><div class="txt">Развитие слухового восприятия звуков.</div></article>
+  <article class="card"><div class="emoji">🔷</div><div class="title">Звуко-слоговая структура</div><div class="txt">Развитие структуры слова и слогов.</div></article>
+  <article class="card"><div class="emoji">📚</div><div class="title">Лексико-грамматический строй</div><div class="txt">Развитие грамматических навыков.</div></article>
+  <article class="card"><div class="emoji">🧩</div><div class="title">Другое</div><div class="txt">Ответы на вопросы. Техподдержка.</div></article>
+</section>
+</body>
+</html>

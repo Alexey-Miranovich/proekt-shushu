@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Автоматизация звуков</title>
+<style>
+body{margin:0;font-family:system-ui,Arial,sans-serif;color:#2b3a3f;text-align:center;min-height:100vh;background:linear-gradient(to bottom,#ffe9e3 0%,#fff7e6 100%)}
+.logo{margin:24px auto 8px;width:120px;height:120px;border-radius:50%;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.1)}
+.logo img{width:100%;height:100%;object-fit:cover}
+h1{font-size:32px;margin:12px 0 6px}
+p.sub{font-size:18px;opacity:.9;margin:0 auto 30px}
+button{display:block;margin:10px auto;padding:12px 22px;font-size:17px;border:none;border-radius:12px;background:#ffe781;color:#333;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+button:hover{background:#ffdf91}
+.back{position:fixed;top:12px;left:12px;background:#ffffffcc;border:1px solid #ddd;border-radius:10px;padding:8px 14px;font-size:15px;cursor:pointer}
+</style>
+</head>
+<body>
+<button class="back" onclick="goBack()">← Назад</button>
+<script>function goBack(){if(document.referrer&&document.referrer!==location.href){history.back()}else{location.href='index.html'}}</script>
+
+<div class="logo"><img src="logo.png" alt="Шу-Шу"></div>
+<h1>Автоматизация звуков</h1>
+<p class="sub">Сделайте выбор:</p>
+
+<button onclick="next('Слоги','slogi.html')">Слоги</button>
+<button onclick="next('Слова','slogi_slova.html')">Слова</button>
+<button onclick="next('Фразы','slogi_fraza.html')">Фразы</button>
+
+<script>
+function next(value, link){
+  localStorage.setItem('vubor_2', value);
+  location.href = link;
+}
+</script>
+</body>
+</html>

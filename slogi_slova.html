@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Слоги → Слова</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;text-align:center;padding:30px;background:linear-gradient(to bottom,#eefaff 0%,#ffffff 100%);color:#2b3a3f}
+.logo{margin:24px auto 8px;width:120px;height:120px;border-radius:50%;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.1)}
+.logo img{width:100%;height:100%;object-fit:cover}
+h1{font-size:28px;margin-top:12px}
+p.sub{opacity:.9;font-size:16px}
+button{margin:8px;padding:10px 16px;border:none;border-radius:10px;background:#ffe781;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+button:hover{background:#ffdf91}
+.back{position:fixed;top:12px;left:12px;background:#ffffffcc;border:1px solid #ddd;border-radius:10px;padding:8px 14px;font-size:15px;cursor:pointer}
+.hidden{display:none}
+
+/* горизонтальные ряды кнопок */
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* popup: не перехватывает клики */
+.popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border:2px solid #a2e19c;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.15);padding:24px 28px;font-size:18px;color:#2b3a3f;opacity:0;z-index:1000;display:none;pointer-events:none;transition:opacity .2s ease}
+.popup.show{display:block;opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<button class="back" onclick="history.back()">← Назад</button>
+<div class="logo"><img src="logo.png" alt="Шу-Шу"></div>
+<h1>Слоги</h1>
+
+<!-- Шаг 1: выбор типа -->
+<p id="step1-title" class="sub">Выберите тип звуков:</p>
+<div id="type-buttons" class="row">
+  <button data-type="Твёрдые">Твёрдые</button>
+  <button data-type="Мягкие">Мягкие</button>
+</div>
+
+<!-- Шаг 2а: твёрдые -->
+<div id="hard" class="hidden" style="display:none">
+  <h2 style="margin-top:16px;font-size:22px;">Укажите букву из твёрдых согласных на которую нужно сформировать задание👇</h2>
+  <div id="hard-letters" class="row">
+    <button data-letter="С">С</button>
+    <button data-letter="З">З</button>
+    <button data-letter="Ш">Ш</button>
+    <button data-letter="Ж">Ж</button>
+    <button data-letter="Ц">Ц</button>
+    <button data-letter="Л">Л</button>
+    <button data-letter="Р">Р</button>
+  </div>
+</div>
+
+<!-- Шаг 2б: мягкие -->
+<div id="soft" class="hidden" style="display:none">
+  <h2 style="margin-top:16px;font-size:22px;">Укажите букву из списка мягких на которую нужно сформировать задание👇</h2>
+  <div id="soft-letters" class="row">
+    <button data-letter="Ж">Ж</button><button data-letter="Ш">Ш</button>
+  </div>
+</div>
+
+<!-- Шаг 3: позиция звука для обоих путей -->
+<div id="position-step" class="hidden" style="display:none">
+  <h2 style="margin-top:16px;font-size:24px;">Автоматизация звуков слова</h2>
+  <p class="sub">Сделайте выбор</p>
+  <div id="position-buttons" class="row">
+    <button data-pos="В начале">В начале</button>
+    <button data-pos="В середине">В середине</button>
+    <button data-pos="В конце">В конце</button>
+  </div>
+</div>
+
+<div id="popup" class="popup">Спасибо, ответ отправлен.</div>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  const WEBHOOK_URL='https://n8n.romanovip.space/webhook/52ee372b-6db3-42b6-b5fa-f99f90a459b3';
+
+  const typeButtons=document.getElementById('type-buttons');
+  const step1Title=document.getElementById('step1-title');
+  const hard=document.getElementById('hard');
+  const soft=document.getElementById('soft');
+  const positionStep=document.getElementById('position-step');
+  const popup=document.getElementById('popup');
+
+  // Шаг 1 → Шаг 2
+  typeButtons.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const t=btn.dataset.type;
+      localStorage.setItem('sound_type', t);
+      typeButtons.classList.add('hidden'); typeButtons.style.display='none';
+      step1Title.classList.add('hidden');
+      if(t==='Твёрдые'){hard.classList.remove('hidden');hard.style.display=''} 
+      else {soft.classList.remove('hidden');soft.style.display=''}
+    });
+  });
+
+  // Выбор буквы (любой путь) → Шаг 3
+  function goPosition(letter){
+    localStorage.setItem('letter', letter);
+    hard.classList.add('hidden'); hard.style.display='none';
+    soft.classList.add('hidden'); soft.style.display='none';
+    positionStep.classList.remove('hidden'); positionStep.style.display='';
+  }
+  document.querySelectorAll('#hard-letters button').forEach(b=>b.addEventListener('click',()=>goPosition(b.dataset.letter)));
+  document.querySelectorAll('#soft-letters button').forEach(b=>b.addEventListener('click',()=>goPosition(b.dataset.letter)));
+
+  // Позиция → отправка (пишем vubor_4 и letter)
+  document.querySelectorAll('#position-buttons button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      localStorage.setItem('vubor_4', btn.dataset.pos);
+      const data=Object.fromEntries(Object.entries(localStorage));
+      fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+        .then(()=>{popup.classList.add('show');setTimeout(()=>popup.classList.remove('show'),2000);})
+        .catch(console.error);
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Слоги</title>
+<style>
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: #2b3a3f;
+  text-align: center;
+  min-height: 100vh;
+}
+.logo {
+  margin: 24px auto 8px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+.logo img { width: 100%; height: 100%; object-fit: cover; }
+h1 { font-size: 32px; margin: 12px 0 6px; }
+p.sub { font-size: 18px; opacity: 0.9; max-width: 600px; margin: 0 auto 30px; }
+button {
+  display: block;
+  margin: 10px auto;
+  padding: 12px 22px;
+  font-size: 17px;
+  border: none;
+  border-radius: 12px;
+  background: #ffe781;
+  color: #333;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transition: background 0.2s, transform 0.2s;
+}
+button:hover { background: #ffdf91; transform: translateY(-2px); }
+.back {
+  position: fixed;
+  top: 12px; left: 12px;
+  background: #ffffffcc;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.back:hover { background: #fff; }
+
+body{background:linear-gradient(to bottom,#ffe9e3 0%,#fff7e6 100%),url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><circle cx="30%" cy="10%" r="70" fill="rgba(207,238,253,0.3)"/><circle cx="70%" cy="25%" r="90" fill="rgba(207,238,253,0.3)"/></svg>');background-repeat:no-repeat;background-size:cover;}
+</style>
+</head>
+<body>
+<button class="back" onclick="goBack()">← Назад</button>
+<script>
+function goBack(){
+  if (document.referrer && document.referrer !== location.href) {
+    history.back();
+  } else {
+    location.href = 'index.html';
+  }
+}
+</script>
+
+<div class="logo"><img src="logo.png" alt="Шу-Шу"></div>
+<h1>Автоматизация звуков: Слоги</h1>
+<p class="sub">Выберите тип звуков:</p>
+<button onclick="next('Твердые','tverdye.html')">Твердые</button>
+<button onclick="next('Мягкие','myagkie.html')">Мягкие</button>
+<script>
+function next(value,link){localStorage.setItem('vubor_3',value);location.href=link;}
+</script>
+</body>
+</html>
